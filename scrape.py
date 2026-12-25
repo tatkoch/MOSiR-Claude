@@ -41,6 +41,25 @@ KODY_POGODY = {
 }
 
 
+# Pełny zestaw nagłówków zwykłej przeglądarki — część serwerów odrzuca (403)
+# zapytania z samym „Mozilla/5.0”, bo wyglądają na skrypt.
+NAGLOWKI_PRZEGLADARKI = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Accept-Encoding": "gzip, deflate",
+    "Referer": "https://mosir-lancut.pl/",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+    "Cache-Control": "no-cache",
+}
+
+
 class BasenZamkniety(Exception):
     """Basen jest w tej chwili zamknięty / nieczynny (np. dzień sanitarny) — brak liczby do zapisania."""
     pass
@@ -114,7 +133,7 @@ def pobierz_dane(proby=3, opoznienie_sek=5):
     ostatni_blad = None
     for proba in range(1, proby + 1):
         try:
-            resp = requests.get(URL, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+            resp = requests.get(URL, timeout=20, headers=NAGLOWKI_PRZEGLADARKI)
             resp.raise_for_status()
             resp.encoding = resp.apparent_encoding or "utf-8"
             html_tresc = resp.text

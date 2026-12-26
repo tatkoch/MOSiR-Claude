@@ -1,9 +1,9 @@
 {
-  "wytrenowano": "2026-12-25T23:00:43",
-  "liczba_wierszy_ogolem": 16152,
-  "liczba_wierszy_treningowych": 12921,
-  "liczba_wierszy_testowych": 3231,
-  "mae_osob": 8.65,
+  "wytrenowano": "2026-12-26T23:00:43",
+  "liczba_wierszy_ogolem": 16208,
+  "liczba_wierszy_treningowych": 12966,
+  "liczba_wierszy_testowych": 3242,
+  "mae_osob": 8.96,
   "cechy": [
     "godzina",
     "dzien_tygodnia",
